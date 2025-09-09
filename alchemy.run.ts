@@ -1,12 +1,19 @@
 import { DurableObjectNamespace, Worker } from "alchemy/cloudflare";
+import alchemy from "alchemy"
+import type { Chatroom } from "./index.ts"
 
-export const worker = await Worker("Worker", {
-  name: "my-worker",
+const app = await alchemy("chatroom-app")
+
+export const worker = await Worker("chatroom-router", {
   entrypoint: "./index.ts",
   bindings: {
-    counter: DurableObjectNamespace("counter", {
-      className: "Counter",
-      sqlite: true
+    chatroom: DurableObjectNamespace<Chatroom>("chatroom", {
+      className: "Chatroom",
+      sqlite: true,
     })
   },
 })
+
+console.log(worker.url)
+
+await app.finalize()

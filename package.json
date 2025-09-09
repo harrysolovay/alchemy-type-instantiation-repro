@@ -5,12 +5,16 @@
   "private": true,
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250904.0",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.4"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
-    "alchemy": "^0.64.0"
+    "alchemy": "^0.64.0",
+    "cloudflare": "^5.0.0",
+    "drizzle-orm": "^0.44.5",
+    "effect": "^3.17.13"
   }
 }

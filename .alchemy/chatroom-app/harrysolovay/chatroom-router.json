@@ -1,0 +1,40 @@
+{
+  "kind": "cloudflare::Worker",
+  "id": "chatroom-router",
+  "fqn": "chatroom-app/harrysolovay/chatroom-router",
+  "seq": 0,
+  "status": "creating",
+  "data": {},
+  "output": {
+    "Symbol(alchemy::ResourceID)": "chatroom-router",
+    "Symbol(alchemy::ResourceFQN)": "chatroom-app/harrysolovay/chatroom-router",
+    "Symbol(alchemy::ResourceKind)": "cloudflare::Worker",
+    "Symbol(alchemy::ResourceScope)": {
+      "@scope": null
+    },
+    "Symbol(alchemy::ResourceSeq)": 0,
+    "Symbol(alchemy::DestroyStrategy)": "sequential"
+  },
+  "props": {
+    "entrypoint": "./index.ts",
+    "bindings": {
+      "chatroom": {
+        "type": "durable_object_namespace",
+        "id": "chatroom",
+        "className": "Chatroom",
+        "sqlite": true
+      }
+    }
+  },
+  "oldProps": {
+    "entrypoint": "./index.ts",
+    "bindings": {
+      "chatroom": {
+        "type": "durable_object_namespace",
+        "id": "chatroom",
+        "className": "Chatroom",
+        "sqlite": true
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "cloudflare::Worker",
+  "id": "Worker",
+  "fqn": "do-example/harrysolovay/Worker",
+  "seq": 0,
+  "status": "creating",
+  "data": {},
+  "output": {
+    "Symbol(alchemy::ResourceID)": "Worker",
+    "Symbol(alchemy::ResourceFQN)": "do-example/harrysolovay/Worker",
+    "Symbol(alchemy::ResourceKind)": "cloudflare::Worker",
+    "Symbol(alchemy::ResourceScope)": {
+      "@scope": null
+    },
+    "Symbol(alchemy::ResourceSeq)": 0,
+    "Symbol(alchemy::DestroyStrategy)": "sequential"
+  },
+  "props": {
+    "name": "my-worker",
+    "entrypoint": "./index.ts",
+    "bindings": {
+      "counter": {
+        "type": "durable_object_namespace",
+        "id": "counter",
+        "className": "Counter",
+        "sqlite": true
+      }
+    }
+  },
+  "oldProps": {}
+}
